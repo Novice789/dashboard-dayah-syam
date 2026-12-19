@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Dashboard Administrasi Dayah</title>
-<meta name="description" content="Rapor Digital, Absensi Harian Guru Pengajian, Guru LPTQ, dan Guru Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
+<meta name="description" content="Rapor Digital, Absensi Murid per Lokal, Absensi Harian Guru Pengajian, LPTQ, dan Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
 <meta name="theme-color" content="#059669">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dashboard Administrasi Dayah">
 <meta property="og:title" content="Dashboard Administrasi Dayah">
-<meta property="og:description" content="Rapor Digital, Absensi Harian Guru Pengajian, Guru LPTQ, dan Guru Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
+<meta property="og:description" content="Rapor Digital, Absensi Murid per Lokal, Absensi Harian Guru Pengajian, LPTQ, dan Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dashboard Administrasi Dayah">
-<meta name="twitter:description" content="Rapor Digital, Absensi Harian Guru Pengajian, Guru LPTQ, dan Guru Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
+<meta name="twitter:description" content="Rapor Digital, Absensi Murid per Lokal, Absensi Harian Guru Pengajian, LPTQ, dan Bahasa, serta Administrasi Sekretariat Dayah — semua dalam satu tempat.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23059669'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 18c-3-3.4-7.5-5-14-5v34c6.5 0 11 1.6 14 5 3-3.4 7.5-5 14-5V13c-6.5 0-11 1.6-14 5Z'/%3E%3Cpath d='M32 18v34'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23059669'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 18c-3-3.4-7.5-5-14-5v34c6.5 0 11 1.6 14 5 3-3.4 7.5-5 14-5V13c-6.5 0-11 1.6-14 5Z'/%3E%3Cpath d='M32 18v34'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,16 @@ body.dark .stamp{color:var(--accent)}
 .guru .rekap b{font-size:14px;color:var(--text)}
 .filter-rail{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
 .filter-rail::-webkit-scrollbar{display:none}
+.date-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.date-row label{font-weight:800;font-size:13.5px;color:var(--dim)}
+.date-row input[type=date]{min-height:48px;border-radius:15px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);padding:10px 14px;font-size:15px;font-weight:700;font-family:inherit}
+.date-row input[type=date]:focus{border-color:var(--accent);outline:none}
+.ket-input{width:100%;margin-top:10px;min-height:46px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);padding:10px 14px;font-size:14px;outline:none}
+.ket-input:focus{border-color:var(--accent);background:var(--surface)}
+.pill.hadir{background:var(--accent-soft);color:var(--accent-deep)} body.dark .pill.hadir{color:var(--accent)}
+.pill.izin{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.sakit{background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--sky)}
+.pill.alfa{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
 
 /* ---------- sekretariat ---------- */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 4px;scrollbar-width:none}
@@ -272,7 +282,7 @@ body.dark .date-badge span{color:var(--accent)}
 .slider-row .lab output{font-size:17px;font-weight:800;color:var(--accent-deep)}
 body.dark .slider-row .lab output{color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent);min-height:36px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:90;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;padding:14px 22px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:toastIn .45s cubic-bezier(.22,1,.36,1) both;max-width:calc(100vw - 36px);text-align:center}
+.toast{position:fixed;left:50%;pointer-events:none;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:90;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;padding:14px 22px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:toastIn .45s cubic-bezier(.22,1,.36,1) both;max-width:calc(100vw - 36px);text-align:center}
 .load-dot{width:8px;height:8px;border-radius:99px;background:currentColor;display:inline-block;animation:dotBounce .9s ease-in-out infinite}
 footer{margin-top:44px;text-align:center;color:var(--dim);font-size:12.5px;font-weight:600;line-height:1.7}
 
@@ -307,7 +317,7 @@ footer{margin-top:44px;text-align:center;color:var(--dim);font-size:12.5px;font-
     </div>
     <div class="brand">
       <b>Dashboard Administrasi Dayah</b>
-      <span>Rapor &middot; Absensi Guru &middot; Sekretariat</span>
+      <span>Rapor &middot; Absensi &middot; Sekretariat</span>
     </div>
     <button class="icon-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap"></button>
   </div>
@@ -340,7 +350,8 @@ var I = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
   pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
-  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>'
+  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+  clipboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>'
 };
 
 /* ================= data ================= */
@@ -395,6 +406,40 @@ function inisial(nama){
   var p = nama.replace(/^(Tgk\.|Ustazah|Ustaz|Cut|Teuku)\s+/,"").split(" ");
   return (p[0][0] + (p[1]?p[1][0]:"")).toUpperCase();
 }
+
+/* ---- absensi murid per lokal: lokal = kelas yang sama dengan Rapor Digital ---- */
+var HARI_INI = "2026-12-20";
+var NAMA_HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function fmtTanggal(iso){
+  var p = iso.split("-");
+  var dt = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+  return NAMA_HARI[dt.getDay()]+", "+Number(p[2])+" "+NAMA_BULAN[Number(p[1])-1]+" "+p[0];
+}
+function isoDari(y,m,d){
+  return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+}
+var KET_IZIN = ["Keperluan keluarga","Mengantar orang tua berobat","Acara keluarga di kampung"];
+var KET_SAKIT = ["Demam, istirahat di asrama","Flu dan batuk","Sakit perut, istirahat di asrama"];
+/* catatan kehadiran awal: hari belajar 1-20 Desember 2026 (Jumat libur) */
+(function seedAbsenMurid(){
+  var gi = 0;
+  KELAS.forEach(function(k){
+    k.murid.forEach(function(m){
+      m.absen = {};
+      for(var tgl=1; tgl<=20; tgl++){
+        var dt = new Date(2026, 11, tgl);
+        if(dt.getDay()===5) continue;
+        var v = (gi*53 + tgl*29) % 100;
+        var st = v<90 ? "hadir" : v<94 ? "izin" : v<97 ? "sakit" : "alfa";
+        var ket = st==="izin" ? KET_IZIN[(gi+tgl)%KET_IZIN.length]
+                : st==="sakit" ? KET_SAKIT[(gi+tgl)%KET_SAKIT.length] : "";
+        m.absen[isoDari(2026,12,tgl)] = {status:st, ket:ket};
+      }
+      gi++;
+    });
+  });
+})();
 
 var GURU = {
   pengajian:{judul:"Absensi Guru Pengajian", singkat:"Guru Pengajian", icon:"book",
@@ -468,7 +513,8 @@ var ARSIP = [
 <script>
 "use strict";
 /* ================= keadaan & navigasi ================= */
-var S = {view:"home", kelasId:null, muridId:null, cat:"pengajian", sekTab:"masuk", filterStatus:"semua", q:""};
+var S = {view:"home", kelasId:null, muridId:null, cat:"pengajian", sekTab:"masuk", filterStatus:"semua", q:"",
+         absenKelasId:null, absenTanggal:HARI_INI, drafts:{}, rekapMode:"bulanan"};
 var app = document.getElementById("app");
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -485,6 +531,7 @@ function pct(a,b){return b?Math.round(a/b*100):0}
 var RAIL = [
   {id:"home", label:"Beranda", icon:"home"},
   {id:"rapor", label:"Rapor Digital", icon:"book"},
+  {id:"absen-murid", label:"Absensi Murid", icon:"clipboard"},
   {id:"pengajian", label:"Guru Pengajian", icon:"users"},
   {id:"lptq", label:"Guru LPTQ", icon:"moon"},
   {id:"bahasa", label:"Guru Bahasa", icon:"lang"},
@@ -492,6 +539,7 @@ var RAIL = [
 ];
 function railAktif(){
   if(S.view.indexOf("rapor")===0) return "rapor";
+  if(S.view.indexOf("absen")===0) return "absen-murid";
   if(S.view==="absensi") return S.cat;
   return S.view;
 }
@@ -508,6 +556,7 @@ function go(view, opts){
   if(opts.muridId!==undefined) S.muridId = opts.muridId;
   if(opts.cat) S.cat = opts.cat;
   if(opts.sekTab) S.sekTab = opts.sekTab;
+  if(opts.absenKelasId!==undefined) S.absenKelasId = opts.absenKelasId;
   S.q = ""; S.filterStatus = "semua";
   render();
   window.scrollTo({top:0, behavior:"instant"});
@@ -520,6 +569,8 @@ function render(keepScroll){
   else if(S.view==="rapor-kelas") html = viewKelas();
   else if(S.view==="rapor-murid") html = viewMurid();
   else if(S.view==="rapor-detail") html = viewRapor();
+  else if(S.view==="absen-murid") html = viewAbsenMurid();
+  else if(S.view==="absen-lokal") html = viewAbsenLokal();
   else if(S.view==="absensi") html = viewAbsensi();
   else if(S.view==="sekretariat") html = viewSekretariat();
   app.innerHTML = html;
@@ -536,16 +587,20 @@ function searchBox(placeholder, jenis){
 /* ================= beranda ================= */
 function viewHome(){
   var h = hadirHariIni();
+  var mh = totalHadirMurid(HARI_INI);
   var stats = [
     {n:totalMurid(), l:"Murid terdaftar di "+KELAS.length+" kelas", to:"rapor", bar:pct(totalMurid(),40)},
+    {n:mh+'<small>/'+totalMurid()+'</small>', l:"Murid hadir hari ini ("+pct(mh,totalMurid())+"%)", to:"absen-murid", bar:pct(mh,totalMurid())},
     {n:h.hadir+'<small>/'+h.total+'</small>', l:"Guru hadir hari ini ("+pct(h.hadir,h.total)+"%)", to:"pengajian", bar:pct(h.hadir,h.total)},
-    {n:SURAT_MASUK.length+SURAT_KELUAR.length, l:"Surat masuk & keluar bulan ini", to:"sekretariat", bar:72},
-    {n:AGENDA.length, l:"Agenda terdekat tercatat", to:"sekretariat-agenda", bar:60}
+    {n:SURAT_MASUK.length+SURAT_KELUAR.length, l:"Surat masuk & keluar bulan ini", to:"sekretariat", bar:72}
   ];
   var mods = [
     {to:"rapor", icon:"book", wide:true, judul:"Rapor Digital",
      desc:"Pilih kelas, ketuk nama murid, rapornya langsung terbuka — nilai kitab, rata-rata, predikat, dan peringkat kelas terhitung otomatis.",
      meta:['<span class="pill green">'+KELAS.length+' kelas</span>','<span class="pill">'+totalMurid()+' murid</span>','<span class="pill">Semester Ganjil</span>']},
+    {to:"absen-murid", icon:"clipboard", wide:true, judul:"Absensi Murid per Lokal",
+     desc:"Setiap lokal yang diajar punya absensi muridnya sendiri — pilih lokal, tandai Hadir/Izin/Sakit/Alfa tiap murid pada tanggal terpilih, simpan, lalu lihat rekap harian dan bulanannya.",
+     meta:['<span class="pill green">'+mh+' murid hadir hari ini</span>','<span class="pill">'+KELAS.length+' lokal</span>','<span class="pill">'+totalMurid()+' murid</span>']},
     {to:"pengajian", icon:"users", judul:"Absensi Guru Pengajian", desc:GURU.pengajian.desc,
      meta:['<span class="pill green">'+hadirHariIni("pengajian").hadir+' hadir hari ini</span>']},
     {to:"lptq", icon:"moon", judul:"Absensi Guru LPTQ", desc:GURU.lptq.desc,
@@ -562,6 +617,14 @@ function viewHome(){
       + '<span class="who"><b>'+esc(GURU[c].singkat)+'</b><span>'+x.hadir+' dari '+x.total+' guru hadir hari ini</span></span>'
       + '<span class="bar"><i style="width:'+p+'%"></i></span><span class="pct">'+p+'%</span></button>';
   }).join("");
+  var muridPres = KELAS.map(function(k){
+    var r = ringkasanLokal(k, HARI_INI), p = pct(r.hadir, r.total);
+    return '<button class="pres-row pressable" data-action="absen-lokal" data-id="'+k.id+'" data-tanggal="'+HARI_INI+'">'
+      + '<span class="who"><b>'+esc(k.nama)+'</b><span>Hadir '+r.hadir+' dari '+r.total+' murid'
+      + (r.izin?' &middot; Izin '+r.izin:'') + (r.sakit?' &middot; Sakit '+r.sakit:'') + (r.alfa?' &middot; Alfa '+r.alfa:'')
+      + '</span></span>'
+      + '<span class="bar"><i style="width:'+p+'%"></i></span><span class="pct">'+p+'%</span></button>';
+  }).join("");
   var agenda = AGENDA.slice(0,3).map(function(a,i){
     return '<button class="surat card pressable rise" data-action="agenda" data-idx="'+i+'"'+d(i+5)+'>'
       + '<span class="date-badge"><b>'+a.tgl+'</b><span>'+a.bln+'</span></span>'
@@ -571,7 +634,7 @@ function viewHome(){
   return '<section class="hero rise">'
     + '<p class="arab" dir="rtl" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>'
     + '<h1 class="big">Selamat datang di<br>Dashboard Dayah</h1>'
-    + '<p class="sub">Minggu, 20 Desember 2026 &middot; Semester Ganjil 2026/2027. Semua administrasi dayah — rapor, absensi guru, dan sekretariat — dalam satu genggaman.</p>'
+    + '<p class="sub">Minggu, 20 Desember 2026 &middot; Semester Ganjil 2026/2027. Semua administrasi dayah — rapor, absensi murid per lokal, absensi guru, dan sekretariat — dalam satu genggaman.</p>'
     + '</section>'
     + '<div class="stats">' + stats.map(function(s,i){
         return '<button class="stat card pressable rise" data-action="nav" data-to="'+s.to+'"'+d(i+1)+'>'
@@ -586,6 +649,9 @@ function viewHome(){
           + '<span class="meta" style="display:flex">'+m.meta.join("")+'</span></span>'
           + '<span class="go">'+I.chevR+'</span></button>';
       }).join("") + '</div>'
+    + '<h2 class="sec-title rise"'+d(6)+'>Absensi Murid Hari Ini per Lokal</h2>'
+    + '<p class="sec-sub rise"'+d(6)+'>Hari ini '+mh+' dari '+totalMurid()+' murid hadir ('+pct(mh,totalMurid())+'%). Ketuk satu lokal untuk mengabsen murid-muridnya.</p>'
+    + '<div class="card rise" style="--d:455ms;overflow:hidden">'+muridPres+'</div>'
     + '<h2 class="sec-title rise"'+d(6)+'>Kehadiran Guru Hari Ini</h2><p class="sec-sub rise"'+d(6)+'>Tiga kategori guru, tercatat terpisah.</p>'
     + '<div class="card rise" style="--d:455ms;overflow:hidden">'+pres+'</div>'
     + '<h2 class="sec-title rise"'+d(7)+'>Agenda Terdekat</h2><p class="sec-sub rise"'+d(7)+'>Dari sekretariat dayah.</p>'
@@ -644,6 +710,7 @@ function viewMurid(){
     + '<p class="crumb rise"'+d(1)+'><span>Rapor Digital</span><span>/</span><b>'+esc(k.nama)+'</b></p>'
     + '<h1 class="big rise" style="margin-top:12px"'+d(1)+'>'+esc(k.nama)+'</h1>'
     + '<p class="sub rise"'+d(2)+'>'+k.murid.length+' murid &middot; Wali kelas '+esc(k.wali)+' &middot; '+esc(k.ruang)+'. Ketuk nama murid untuk membuka rapornya.</p>'
+    + '<div class="rise" style="margin-top:16px"'+d(2)+'><button class="chip pressable" data-action="absen-lokal" data-id="'+k.id+'" data-tanggal="'+HARI_INI+'">'+I.clipboard+'Absensi Murid Lokal Ini</button></div>'
     + searchBox("Cari nama murid di kelas ini…","murid")
     + '<div class="grid two" id="listBox" style="gap:10px">'+muridList()+'</div>'
     + footerNote() + '</div>';
@@ -654,6 +721,9 @@ function viewRapor(){
   var k = kelasById(S.kelasId);
   var m = k.murid.filter(function(x){return x.id===S.muridId})[0];
   var r = rata(m), rank = peringkat(k,m);
+  var rkM = rekapBulanMurid(m, HARI_INI.slice(0,7));
+  var recHariIni = m.absen[HARI_INI];
+  var statusHariIni = recHariIni ? STATUS.filter(function(s){return s.id===recHariIni.status})[0].label : "Belum diabsen";
   var rows = MAPEL.map(function(mp,j){
     var v = m.nilai[j];
     return '<div class="nilai-row"><span class="mapel"><b>'+esc(mp.nama)+'</b><span>Kitab: '+esc(mp.kitab)+'</span></span>'
@@ -670,6 +740,8 @@ function viewRapor(){
     +     '<div><span>Kelas</span><b>'+esc(k.nama)+'</b></div>'
     +     '<div><span>NIS</span><b>'+esc(m.nis)+'</b></div>'
     +     '<div><span>Wali Kelas</span><b>'+esc(k.wali)+'</b></div>'
+    +     '<div><span>Status Hari Ini</span><b>'+statusHariIni+'</b></div>'
+    +     '<div><span>Kehadiran Bulan Ini</span><b>'+rkM.hadir+' dari '+rkM.total+' hari ('+rkM.pct+'%)</b></div>'
     +   '</div>'
     +   rows
     +   '<div class="rapor-foot">'
@@ -691,6 +763,7 @@ function unduhRapor(){
   var k = kelasById(S.kelasId);
   var m = k.murid.filter(function(x){return x.id===S.muridId})[0];
   var r = rata(m);
+  var rk = rekapBulanMurid(m, HARI_INI.slice(0,7));
   var teks = "RAPOR HASIL BELAJAR\nDayah — Semester Ganjil 2026/2027\n"
     + "----------------------------------------\n"
     + "Nama Murid : " + m.nama + "\nKelas      : " + k.nama + "\nNIS        : " + m.nis
@@ -698,7 +771,8 @@ function unduhRapor(){
     + MAPEL.map(function(mp,j){return (mp.nama+" ("+mp.kitab+")").padEnd(38," ") + m.nilai[j]}).join("\n")
     + "\n----------------------------------------\nRata-rata  : " + r.toFixed(1).replace(".",",")
     + "\nPredikat   : " + predikat(r)
-    + "\nPeringkat  : " + peringkat(k,m) + " dari " + k.murid.length + " murid\n";
+    + "\nPeringkat  : " + peringkat(k,m) + " dari " + k.murid.length + " murid"
+    + "\nKehadiran  : " + rk.hadir + " dari " + rk.total + " hari bulan ini (" + rk.pct + "%)\n";
   var blob = new Blob([teks], {type:"text/plain;charset=utf-8"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -746,7 +820,217 @@ function sheetEditNilai(){
   });
 }
 
-/* ================= absensi ================= */
+/* ================= absensi murid per lokal ================= */
+function ringkasanLokal(k, tgl){
+  var c = {hadir:0, izin:0, sakit:0, alfa:0, tercatat:false, total:k.murid.length};
+  k.murid.forEach(function(m){
+    var r = m.absen[tgl];
+    if(r){ c.tercatat = true; c[r.status]++; }
+  });
+  return c;
+}
+function totalHadirMurid(tgl){
+  return KELAS.reduce(function(a,k){ return a + ringkasanLokal(k,tgl).hadir; }, 0);
+}
+function draftKey(){ return S.absenKelasId+"|"+S.absenTanggal; }
+function siapkanDraft(){
+  var key = draftKey();
+  if(!S.drafts[key]){
+    var k = kelasById(S.absenKelasId), draft = {};
+    k.murid.forEach(function(m){
+      var r = m.absen[S.absenTanggal];
+      draft[m.id] = r ? {status:r.status, ket:r.ket||""} : {status:"hadir", ket:""};
+    });
+    S.drafts[key] = draft;
+  }
+  return S.drafts[key];
+}
+function ringkasanDraft(k){
+  var draft = siapkanDraft();
+  var c = {hadir:0, izin:0, sakit:0, alfa:0, total:k.murid.length};
+  k.murid.forEach(function(m){ c[draft[m.id].status]++; });
+  return c;
+}
+function rekapBulanMurid(m, bulan){
+  var rec = {}, key;
+  for(key in m.absen) rec[key] = m.absen[key];
+  var draft = S.drafts[draftKey()];
+  if(draft && draft[m.id]) rec[S.absenTanggal] = draft[m.id];
+  var c = {hadir:0, izin:0, sakit:0, alfa:0, total:0};
+  for(key in rec){
+    if(key.indexOf(bulan)===0){ c.total++; c[rec[key].status]++; }
+  }
+  c.pct = pct(c.hadir, c.total);
+  return c;
+}
+function dateRow(){
+  return '<div class="date-row rise"'+d(2)+'><label for="tglAbsen">Tanggal absensi</label>'
+    + '<input type="date" id="tglAbsen" data-tanggal value="'+S.absenTanggal+'" aria-label="Tanggal absensi">'
+    + '<span class="pill green">'+fmtTanggal(S.absenTanggal)+'</span></div>';
+}
+function lokalList(){
+  var q = S.q.trim().toLowerCase();
+  var list = KELAS.filter(function(k){
+    return !q || (k.nama+" "+k.tingkat+" "+k.wali+" "+k.ruang).toLowerCase().indexOf(q)>-1;
+  });
+  if(!list.length) return '<div class="card empty">Lokal tidak ditemukan.<br>Gunakan kata kunci lain.</div>';
+  return list.map(function(k,i){
+    var r = ringkasanLokal(k, S.absenTanggal);
+    var p = pct(r.hadir, r.total);
+    var bawah = r.tercatat
+      ? '<span class="row"><span class="count">'+r.hadir+'<small>/'+r.total+' hadir</small></span>'
+        + '<span class="bar"><i style="width:'+p+'%"></i></span><span class="pill green">'+p+'%</span></span>'
+      : '<span class="row"><span class="count">'+r.total+' <small>murid</small></span>'
+        + '<span class="pill alfa">Belum diabsen</span></span>';
+    return '<button class="kelas-card card pressable rise" data-action="absen-lokal" data-id="'+k.id+'"'+d(i)+'>'
+      + '<span class="lvl">'+esc(k.tingkat)+' &middot; '+esc(k.ruang)+'</span>'
+      + '<h3>'+esc(k.nama)+'</h3><p>Guru pengajar: '+esc(k.wali)+'</p>'
+      + bawah + '</button>';
+  }).join("");
+}
+function viewAbsenMurid(){
+  var tercatat = KELAS.filter(function(k){ return ringkasanLokal(k, S.absenTanggal).tercatat; }).length;
+  return '<div style="padding-top:22px"><button class="back-btn pressable rise" data-action="nav" data-to="home">'+I.chevL+'Beranda</button>'
+    + '<p class="crumb rise"'+d(1)+'><span>Absensi Murid</span><span>/</span><b>Pilih Lokal</b></p>'
+    + '<h1 class="big rise" style="margin-top:12px"'+d(1)+'>Absensi Murid<br>per Lokal</h1>'
+    + '<p class="sub rise"'+d(2)+'>Setiap lokal yang diajar punya absensi muridnya sendiri. Ketuk satu lokal untuk mengabsen nama-nama murid di dalamnya. Pada '+fmtTanggal(S.absenTanggal)+', '+tercatat+' dari '+KELAS.length+' lokal sudah diabsen.</p>'
+    + dateRow()
+    + searchBox("Cari lokal atau guru pengajar…","lokal")
+    + '<div class="grid" id="listBox">'+lokalList()+'</div>'
+    + footerNote() + '</div>';
+}
+function muridAbsenList(){
+  var k = kelasById(S.absenKelasId);
+  var draft = siapkanDraft();
+  var bulan = S.absenTanggal.slice(0,7);
+  return k.murid.map(function(m,i){
+    var dr = draft[m.id];
+    var rk = rekapBulanMurid(m, bulan);
+    var seg = STATUS.map(function(st){
+      return '<button class="'+(dr.status===st.id?"on-"+st.id:"")+'" data-action="murid-status" data-id="'+m.id+'" data-status="'+st.id+'" aria-pressed="'+(dr.status===st.id)+'">'+st.label+'</button>';
+    }).join("");
+    var ket = dr.status!=="hadir"
+      ? '<input class="ket-input" type="text" data-ket="'+m.id+'" value="'+esc(dr.ket)+'" placeholder="Keterangan '+dr.status+' (boleh dikosongkan)" aria-label="Keterangan '+esc(m.nama)+'">'
+      : "";
+    return '<div class="guru card rise"'+d(i)+'>'
+      + '<button class="guru-top" data-action="murid-rekap" data-id="'+m.id+'" aria-label="Lihat rekap kehadiran '+esc(m.nama)+'">'
+      +   '<span class="avatar">'+inisial(m.nama)+'</span>'
+      +   '<span class="who"><b>'+esc(m.nama)+'</b><span>NIS '+esc(m.nis)+' &middot; Kehadiran bulan ini '+rk.pct+'% ('+rk.hadir+'/'+rk.total+' hari)</span></span>'
+      +   '<span class="jam">'+I.clipboard+'Rekap</span>'
+      + '</button>'
+      + '<div class="seg" role="group" aria-label="Status kehadiran '+esc(m.nama)+'">'+seg+'</div>'
+      + ket
+      + '</div>';
+  }).join("");
+}
+function rekapLokalHtml(){
+  var k = kelasById(S.absenKelasId);
+  var draft = siapkanDraft();
+  if(S.rekapMode==="harian"){
+    return k.murid.map(function(m){
+      var dr = draft[m.id];
+      var st = STATUS.filter(function(s){return s.id===dr.status})[0];
+      return '<button class="pres-row pressable" data-action="murid-rekap" data-id="'+m.id+'">'
+        + '<span class="who"><b>'+esc(m.nama)+'</b><span>'
+        + (dr.status!=="hadir" && dr.ket ? esc(dr.ket) : "NIS "+esc(m.nis))
+        + '</span></span>'
+        + '<span class="pill '+dr.status+'">'+st.label+'</span></button>';
+    }).join("");
+  }
+  var bulan = S.absenTanggal.slice(0,7);
+  var rows = k.murid.map(function(m){ return {m:m, rk:rekapBulanMurid(m,bulan)}; })
+    .sort(function(a,b){ return b.rk.pct-a.rk.pct || a.m.nama.localeCompare(b.m.nama); });
+  return rows.map(function(x){
+    return '<button class="pres-row pressable" data-action="murid-rekap" data-id="'+x.m.id+'">'
+      + '<span class="who"><b>'+esc(x.m.nama)+'</b><span>Hadir '+x.rk.hadir+' dari '+x.rk.total+' hari &middot; Izin '+x.rk.izin+' &middot; Sakit '+x.rk.sakit+' &middot; Alfa '+x.rk.alfa+'</span></span>'
+      + '<span class="bar"><i style="width:'+x.rk.pct+'%"></i></span><span class="pct">'+x.rk.pct+'%</span></button>';
+  }).join("");
+}
+function viewAbsenLokal(){
+  var k = kelasById(S.absenKelasId);
+  var c = ringkasanDraft(k);
+  var p = pct(c.hadir, c.total);
+  var bulan = S.absenTanggal.slice(0,7);
+  var totHadir = 0, totCatat = 0;
+  k.murid.forEach(function(m){
+    var rk = rekapBulanMurid(m, bulan);
+    totHadir += rk.hadir; totCatat += rk.total;
+  });
+  var namaBulan = NAMA_BULAN[Number(bulan.slice(5,7))-1]+" "+bulan.slice(0,4);
+  var summary = STATUS.map(function(st){
+    return '<div class="sum card"><b>'+c[st.id]+'</b><span><i class="dot" style="background:'+st.warna+'"></i>'+st.label+'</span></div>';
+  }).join("");
+  return '<div style="padding-top:22px"><button class="back-btn pressable rise" data-action="nav" data-to="absen-murid">'+I.chevL+'Daftar Lokal</button>'
+    + '<p class="crumb rise"'+d(1)+'><span>Absensi Murid</span><span>/</span><b>'+esc(k.nama)+'</b></p>'
+    + '<h1 class="big rise" style="margin-top:12px"'+d(1)+'>Absensi '+esc(k.nama)+'</h1>'
+    + '<p class="sub rise"'+d(2)+'>Guru pengajar: '+esc(k.wali)+' &middot; '+esc(k.ruang)+' &middot; '+c.total+' murid. Tandai kehadiran tiap murid di lokal ini, isi keterangan bila izin atau sakit, lalu ketuk Simpan Absensi.</p>'
+    + dateRow()
+    + '<div class="sum-grid rise"'+d(2)+'>'+summary+'</div>'
+    + '<p class="sub rise" style="font-size:13.5px"'+d(3)+'>Hadir <b style="color:var(--text)">'+c.hadir+' dari '+c.total+' murid</b> ('+p+'%) pada '+fmtTanggal(S.absenTanggal)+'. Ketuk nama murid untuk rekap bulanannya.</p>'
+    + '<div class="filter-rail rise"'+d(3)+'>'
+    +   '<button class="chip pressable" data-action="semua-hadir">'+I.check+'Semua Hadir</button>'
+    +   '<button class="chip pressable" data-action="rapor-lokal" data-id="'+k.id+'">'+I.book+'Rapor Lokal Ini</button>'
+    + '</div>'
+    + '<div id="listBox">'+muridAbsenList()+'</div>'
+    + '<div class="actions rise"'+d(4)+'><button class="btn-main pressable" id="saveAbsen" data-action="simpan-absen">'+I.check+'Simpan Absensi</button></div>'
+    + '<h2 class="sec-title rise"'+d(5)+'>Rekap '+esc(k.nama)+'</h2>'
+    + '<p class="sec-sub rise"'+d(5)+'>Kehadiran lokal pada '+namaBulan+': '+pct(totHadir,totCatat)+'% ('+totHadir+' dari '+totCatat+' catatan murid).</p>'
+    + '<div class="filter-rail rise" style="--d:325ms;padding-top:0">'
+    +   '<button class="chip pressable'+(S.rekapMode==="harian"?" on":"")+'" data-action="rekap-mode" data-mode="harian" aria-pressed="'+(S.rekapMode==="harian")+'">Harian</button>'
+    +   '<button class="chip pressable'+(S.rekapMode==="bulanan"?" on":"")+'" data-action="rekap-mode" data-mode="bulanan" aria-pressed="'+(S.rekapMode==="bulanan")+'">Bulanan</button>'
+    + '</div>'
+    + '<div class="card rise" style="--d:390ms;overflow:hidden">'+rekapLokalHtml()+'</div>'
+    + footerNote() + '</div>';
+}
+function sheetMuridAbsen(id){
+  var k = kelasById(S.absenKelasId);
+  var m = k.murid.filter(function(x){return x.id===id})[0];
+  var bulan = S.absenTanggal.slice(0,7);
+  var rk = rekapBulanMurid(m, bulan);
+  var dr = siapkanDraft()[m.id];
+  var stLabel = STATUS.filter(function(s){return s.id===dr.status})[0].label;
+  var rec = {}, key;
+  for(key in m.absen) rec[key] = m.absen[key];
+  rec[S.absenTanggal] = dr;
+  var sel = Object.keys(rec).filter(function(t){ return t.indexOf(bulan)===0; }).sort()
+    .map(function(t){
+      var st = rec[t].status;
+      var label = STATUS.filter(function(s){return s.id===st})[0].label;
+      return '<i class="'+(st==="hadir"?"":st)+'" title="'+fmtTanggal(t)+': '+label+'"></i>';
+    }).join("");
+  var namaBulan = NAMA_BULAN[Number(bulan.slice(5,7))-1]+" "+bulan.slice(0,4);
+  openSheet('<h3>'+esc(m.nama)+'</h3>'
+    + '<p class="sub2">'+esc(k.nama)+' &middot; NIS '+esc(m.nis)+' &middot; Guru pengajar: '+esc(k.wali)+'</p>'
+    + '<div class="kv"><span>Status '+fmtTanggal(S.absenTanggal)+'</span><b>'+stLabel+'</b></div>'
+    + (dr.status!=="hadir" && dr.ket ? '<div class="kv"><span>Keterangan</span><b>'+esc(dr.ket)+'</b></div>' : '')
+    + '<div class="kv"><span>Kehadiran '+namaBulan+'</span><b>'+rk.hadir+' dari '+rk.total+' hari ('+rk.pct+'%)</b></div>'
+    + '<div class="kv"><span>Izin / Sakit / Alfa</span><b>'+rk.izin+' / '+rk.sakit+' / '+rk.alfa+' hari</b></div>'
+    + '<p class="sub2" style="margin:16px 0 8px">Kalender kehadiran '+namaBulan+' — hijau hadir, kuning izin, biru sakit, merah alfa.</p>'
+    + '<div class="mini-cal">'+sel+'</div>'
+    + '<div class="bar" style="margin-top:14px"><i style="width:'+rk.pct+'%"></i></div>'
+    + '<button class="btn-main pressable" data-action="tutup-sheet" style="width:100%;margin-top:20px">Tutup</button>');
+}
+function simpanAbsen(btn){
+  var k = kelasById(S.absenKelasId);
+  var draft = siapkanDraft();
+  btn.disabled = true;
+  btn.innerHTML = '<span class="load-dot"></span><span class="load-dot" style="animation-delay:.15s"></span><span class="load-dot" style="animation-delay:.3s"></span>';
+  setTimeout(function(){
+    k.murid.forEach(function(m){
+      var dr = draft[m.id];
+      m.absen[S.absenTanggal] = {status:dr.status, ket:dr.status==="hadir" ? "" : dr.ket.trim()};
+      dr.ket = m.absen[S.absenTanggal].ket;
+    });
+    btn.innerHTML = I.check + "Tersimpan";
+    var c = ringkasanLokal(k, S.absenTanggal);
+    setTimeout(function(){
+      render(true);
+      toast("Absensi "+k.nama+" "+fmtTanggal(S.absenTanggal)+" tersimpan. Hadir "+c.hadir+" dari "+c.total+" murid.");
+    }, 550);
+  }, 750);
+}
+
+/* ================= absensi guru ================= */
 function absSummary(){
   var list = GURU[S.cat].daftar;
   return STATUS.map(function(st){
@@ -954,6 +1238,7 @@ document.addEventListener("click",function(e){
     var to = el.getAttribute("data-to");
     if(to==="home") go("home");
     else if(to==="rapor") go("rapor-kelas");
+    else if(to==="absen-murid") go("absen-murid");
     else if(to==="sekretariat") go("sekretariat",{sekTab:"masuk"});
     else if(to==="sekretariat-agenda") go("sekretariat",{sekTab:"agenda"});
     else go("absensi",{cat:to});
@@ -982,6 +1267,25 @@ document.addEventListener("click",function(e){
     S.filterStatus = el.getAttribute("data-status");
     render(true);
   }
+  else if(action==="absen-lokal"){
+    var tglPilih = el.getAttribute("data-tanggal");
+    if(tglPilih) S.absenTanggal = tglPilih;
+    go("absen-lokal",{absenKelasId:el.getAttribute("data-id")});
+  }
+  else if(action==="rapor-lokal") go("rapor-murid",{kelasId:el.getAttribute("data-id")});
+  else if(action==="murid-status"){
+    siapkanDraft()[el.getAttribute("data-id")].status = el.getAttribute("data-status");
+    render(true);
+  }
+  else if(action==="semua-hadir"){
+    var draftSemua = siapkanDraft();
+    Object.keys(draftSemua).forEach(function(id){ draftSemua[id].status = "hadir"; });
+    render(true);
+    toast("Semua murid ditandai hadir. Ketuk Simpan Absensi untuk menyimpan.");
+  }
+  else if(action==="simpan-absen") simpanAbsen(el);
+  else if(action==="rekap-mode"){ S.rekapMode = el.getAttribute("data-mode"); render(true); }
+  else if(action==="murid-rekap") sheetMuridAbsen(el.getAttribute("data-id"));
   else if(action==="guru") sheetGuru(Number(el.getAttribute("data-idx")));
   else if(action==="sek-tab"){ S.sekTab = el.getAttribute("data-tab"); S.q=""; render(true); }
   else if(action==="surat") sheetSurat(Number(el.getAttribute("data-idx")));
@@ -991,6 +1295,12 @@ document.addEventListener("click",function(e){
   else if(action==="overlay" && e.target===el) closeSheet();
 });
 document.addEventListener("input",function(e){
+  var ketEl = e.target.closest("[data-ket]");
+  if(ketEl){
+    var draftKet = siapkanDraft();
+    if(draftKet[ketEl.getAttribute("data-ket")]) draftKet[ketEl.getAttribute("data-ket")].ket = ketEl.value;
+    return;
+  }
   var el = e.target.closest("[data-search]");
   if(!el) return;
   S.q = el.value;
@@ -1000,7 +1310,14 @@ document.addEventListener("input",function(e){
   if(jenis==="kelas") box.innerHTML = kelasList();
   else if(jenis==="murid") box.innerHTML = muridList();
   else if(jenis==="guru") box.innerHTML = guruList();
+  else if(jenis==="lokal") box.innerHTML = lokalList();
   else if(jenis==="sek") box.innerHTML = sekList();
+});
+document.addEventListener("change",function(e){
+  var el = e.target.closest("[data-tanggal]");
+  if(!el || !el.value) return;
+  S.absenTanggal = el.value;
+  render(true);
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape") closeSheet();
