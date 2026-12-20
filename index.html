@@ -819,9 +819,9 @@ function pct(a,b){return b?Math.round(a/b*100):0}
 
 var RAIL = [
   {id:"home", label:"Beranda", short:"Beranda", sub:"Ringkasan hari ini", icon:"home"},
-  {id:"rapor", label:"Rapor Digital", short:"Rapor", sub:"Kelas, nama murid, rapor", icon:"book"},
+  {id:"biodata", label:"Biodata Murid", short:"Biodata", sub:"Kelas & data lengkap murid", icon:"idcard"},
+  {id:"rapor", label:"Rapor Digital", short:"Rapor", sub:"Nilai rapor tiap murid", icon:"book"},
   {id:"absen-murid", label:"Absensi Murid", short:"Murid", sub:"Absen tiap lokal yang diajar", icon:"clipboard"},
-  {id:"biodata", label:"Biodata Murid", short:"Biodata", sub:"Data lengkap tiap murid", icon:"idcard"},
   {id:"pengajian", label:"Guru Pengajian", short:"Pengajian", sub:"Guru kitab & pengajian", icon:"users"},
   {id:"lptq", label:"Guru LPTQ", short:"LPTQ", sub:"Tahfidz, tilawah, tahsin", icon:"moon"},
   {id:"bahasa", label:"Guru Bahasa", short:"Bahasa", sub:"Bahasa Arab & Inggris", icon:"lang"},
@@ -1000,7 +1000,7 @@ function viewHome(){
     +   '</section>'
     +   '<section class="panel card rise"'+d(6)+'>'
     +     '<div class="panel-head"><div><h2>Daftar Lokal / Kelas</h2><p>Kondisi kelas saat ini</p></div>'
-    +     '<button class="panel-link" data-action="nav" data-to="absen-murid">Lihat Semua &rarr;</button></div>'
+    +     '<button class="panel-link" data-action="nav" data-to="biodata">Lihat Semua &rarr;</button></div>'
     +     '<div style="margin-top:8px">'+lokalRows+'</div>'
     +   '</section>'
     +   '<section class="panel card rise"'+d(7)+'>'
@@ -1015,9 +1015,9 @@ function viewHome(){
 function sheetPanduan(){
   var langkah = [
     ["Beranda","Ringkasan kehadiran murid dan guru, grafik mingguan, daftar lokal, dan agenda terdekat."],
-    ["Rapor Digital","Buka kelas terlebih dahulu, lalu ketuk nama murid untuk melihat rapor, mengubah nilai, dan mengunduhnya."],
+    ["Biodata Murid","Kelas-kelas berada di dalam modul ini. Ketuk satu kelas, lalu nama murid untuk biodata lengkapnya. Dari sana bisa mengubah biodata (termasuk kelasnya), menghubungi wali, serta membuka rapor dan absensinya. Murid baru juga ditambah dari modul ini."],
+    ["Rapor Digital","Buka kelas terlebih dahulu, lalu ketuk nama murid untuk melihat nilai rapornya, mengubah nilai, dan mengunduhnya."],
     ["Absensi Murid","Setiap lokal yang diajar punya absensinya sendiri. Pilih lokal, tandai Hadir/Izin/Sakit/Alfa, lalu simpan."],
-    ["Biodata Murid","Pilih lokal/kelas, ketuk nama murid untuk biodata lengkapnya. Dari sana bisa mengubah biodata, menghubungi wali, serta membuka rapor dan absensinya. Murid baru juga ditambah dari modul ini."],
     ["Guru Pengajian, LPTQ, Bahasa","Tandai kehadiran guru per kategori dan ketuk nama guru untuk rekap bulanannya."],
     ["Sekretariat","Surat masuk, surat keluar, agenda kegiatan, dan arsip dayah dalam satu tempat."],
     ["Tema Terang / Gelap","Tombol tema ada di kaki panel kiri untuk mengganti tampilan."]
@@ -1526,9 +1526,9 @@ function bioKelasList(){
 }
 function viewBioKelas(){
   return '<div style="padding-top:22px"><button class="back-btn pressable rise" data-action="nav" data-to="home">'+I.chevL+'Beranda</button>'
-    + '<p class="crumb rise"'+d(1)+'><span>Biodata Murid</span><span>/</span><b>Pilih Lokal / Kelas</b></p>'
+    + '<p class="crumb rise"'+d(1)+'><span>Biodata Murid</span><span>/</span><b>Daftar Kelas</b></p>'
     + '<h1 class="big rise" style="margin-top:12px"'+d(1)+'>Biodata Murid</h1>'
-    + '<p class="sub rise"'+d(2)+'>'+totalMurid()+' murid di '+KELAS.length+' lokal/kelas — murid yang sama dengan Rapor Digital dan Absensi Murid. Ketuk satu lokal untuk melihat nama-nama muridnya, atau cari langsung namanya.</p>'
+    + '<p class="sub rise"'+d(2)+'>Kelas-kelas berada di dalam Biodata: '+totalMurid()+' murid di '+KELAS.length+' kelas/lokal — murid yang sama dengan Rapor Digital dan Absensi Murid. Ketuk satu kelas untuk melihat nama-nama muridnya, atau cari langsung namanya.</p>'
     + '<div class="filter-rail rise"'+d(2)+'><button class="chip pressable" data-action="tambah-murid">'+I.plus+'Tambah Murid Baru</button></div>'
     + searchBox("Cari nama murid, NIS, atau nama wali…","bio")
     + '<div id="listBox" style="margin-top:18px">'+bioKelasList()+'</div>'
@@ -1553,7 +1553,7 @@ function bioMuridList(){
 }
 function viewBioMurid(){
   var k = kelasById(S.kelasId);
-  return '<div style="padding-top:22px"><button class="back-btn pressable rise" data-action="nav" data-to="biodata">'+I.chevL+'Daftar Lokal</button>'
+  return '<div style="padding-top:22px"><button class="back-btn pressable rise" data-action="nav" data-to="biodata">'+I.chevL+'Daftar Kelas</button>'
     + '<p class="crumb rise"'+d(1)+'><span>Biodata Murid</span><span>/</span><b>'+esc(k.nama)+'</b></p>'
     + '<h1 class="big rise" style="margin-top:12px"'+d(1)+'>'+esc(k.nama)+'</h1>'
     + '<p class="sub rise"'+d(2)+'>'+k.murid.length+' murid &middot; Guru pengajar / wali kelas '+esc(k.wali)+' &middot; '+esc(k.ruang)+'. Ketuk nama murid untuk membuka biodatanya.</p>'
