@@ -861,11 +861,14 @@ var RAIL = [
   {id:"sekretariat", label:"Sekretariat", short:"Sekretariat", sub:"Surat, agenda, arsip", icon:"mail"}
 ];
 function railAktif(){
+  /* Pemetaan eksplisit: "absensi" (guru) harus dicek sebelum awalan
+     "absen" (murid), kalau tidak ubin Murid yang menyala saat modul
+     Guru Pengajian/LPTQ/Bahasa dibuka. */
+  if(S.view==="absensi") return S.cat; /* pengajian | lptq | bahasa */
+  if(S.view==="absen-murid" || S.view==="absen-lokal") return "absen-murid";
   if(S.view.indexOf("rapor")===0) return "rapor";
-  if(S.view.indexOf("absen")===0) return "absen-murid";
   if(S.view.indexOf("bio")===0) return "biodata";
-  if(S.view==="absensi") return S.cat;
-  return S.view;
+  return S.view; /* home | sekretariat */
 }
 var railSudahMasuk = false;
 function renderRail(){
