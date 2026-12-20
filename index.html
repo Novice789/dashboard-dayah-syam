@@ -186,16 +186,13 @@ body.dark .hero .arab{color:var(--accent)}
 /* ---------- kelas & murid ---------- */
 .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
 .grid>*{min-width:0}
-.kelas-card{text-align:left;width:100%;padding:22px;position:relative;overflow:hidden}
+.kelas-card{text-align:left;width:100%;padding:14px 16px;border-radius:20px;position:relative;overflow:hidden}
 .kelas-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));box-shadow:var(--shadow)}
-.kelas-card .lvl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep)}
+.kelas-card .lvl{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep)}
 body.dark .kelas-card .lvl{color:var(--accent)}
-.kelas-card h3{margin:6px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.kelas-card p{margin:0;color:var(--dim);font-size:13.5px;font-weight:600}
-.kelas-card .row{display:flex;align-items:center;gap:10px;margin-top:16px}
-.kelas-card .count{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.kelas-card .count small{font-size:13px;color:var(--dim);font-weight:700}
-.kelas-card .bar{flex:1}
+.kelas-card h3{margin:3px 0 2px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kelas-card p{margin:0;color:var(--dim);font-size:12.5px;font-weight:600;line-height:1.4}
+.kelas-card .row{display:flex;align-items:center;gap:10px;margin-top:9px}
 .murid{display:flex;align-items:center;gap:12px;width:100%;max-width:100%;text-align:left;padding:16px 18px;overflow:hidden}
 @media(max-width:480px){.murid .avatar{width:44px;height:44px;border-radius:15px}.murid .chev{display:none}}
 .murid:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
@@ -1106,9 +1103,7 @@ function kelasList(){
     return '<button class="kelas-card card pressable rise" data-action="kelas" data-id="'+k.id+'"'+d(i)+'>'
       + '<span class="lvl">'+esc(k.tingkat)+' &middot; '+esc(k.ruang)+'</span>'
       + '<h3>'+esc(k.nama)+'</h3><p>Wali kelas: '+esc(k.wali)+'</p>'
-      + '<span class="row"><span class="count">'+k.murid.length+' <small>murid</small></span>'
-      + '<span class="bar"><i style="width:'+Math.round(avg)+'%"></i></span>'
-      + '<span class="pill green">Rata-rata '+avg.toFixed(1).replace(".",",")+'</span></span></button>';
+      + '<span class="row"><span class="pill green">Rata-rata '+avg.toFixed(1).replace(".",",")+'</span></span></button>';
   }).join("");
 }
 function viewKelas(){
@@ -1323,10 +1318,8 @@ function lokalList(){
     var r = ringkasanLokal(k, S.absenTanggal);
     var p = pct(r.hadir, r.total);
     var bawah = r.tercatat
-      ? '<span class="row"><span class="count">'+r.hadir+'<small>/'+r.total+' hadir</small></span>'
-        + '<span class="bar"><i style="width:'+p+'%"></i></span><span class="pill green">'+p+'%</span></span>'
-      : '<span class="row"><span class="count">'+r.total+' <small>murid</small></span>'
-        + '<span class="pill alfa">Belum diabsen</span></span>';
+      ? '<span class="row"><span class="pill green">Kehadiran '+p+'%</span></span>'
+      : '<span class="row"><span class="pill alfa">Belum diabsen</span></span>';
     return '<button class="kelas-card card pressable rise" data-action="absen-lokal" data-id="'+k.id+'"'+d(i)+'>'
       + '<span class="lvl">'+esc(k.tingkat)+' &middot; '+esc(k.ruang)+'</span>'
       + '<h3>'+esc(k.nama)+'</h3><p>Guru pengajar: '+esc(k.wali)+'</p>'
@@ -1515,13 +1508,10 @@ function bioKelasList(){
     }).join("") + '</div>';
   }
   return '<div class="grid" style="margin-top:0">' + KELAS.map(function(k,i){
-    var aktif = k.murid.filter(function(m){return (m.statusMurid||"Aktif")==="Aktif"}).length;
     return '<button class="kelas-card card pressable rise" data-action="bio-kelas-pilih" data-id="'+k.id+'"'+d(i)+'>'
       + '<span class="lvl">'+esc(k.tingkat)+' &middot; '+esc(k.ruang)+'</span>'
       + '<h3>'+esc(k.nama)+'</h3><p>Guru pengajar / wali kelas: '+esc(k.wali)+'</p>'
-      + '<span class="row"><span class="count">'+k.murid.length+' <small>murid</small></span>'
-      + '<span class="bar"><i style="width:'+pct(aktif,k.murid.length)+'%"></i></span>'
-      + '<span class="pill green">'+aktif+' aktif</span></span></button>';
+      + '</button>';
   }).join("") + '</div>';
 }
 function viewBioKelas(){
